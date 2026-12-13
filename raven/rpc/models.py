@@ -7456,6 +7456,7 @@ class SkillsManageResult(_Strict):
 
 class SubagentInterruptParams(_Strict):
     subagent_id: str
+    session_key: str
 
 
 class SubagentInterruptResult(_Strict):
