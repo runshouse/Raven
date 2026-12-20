@@ -59,7 +59,7 @@ const MACHINE = 'M4 5.5h16v9.5H4zM9.5 19h5M12 15.5V19'
 function MachineTag({ row }: { row: ExtAgentRow }): JSX.Element | null {
   if (!row.machine) return null
   return (
-    <span className="extAgents-mc" data-tip={t('gui.agent.on_machine', { id: row.machine })}>
+    <span className="extAgents-mc" data-tip={t('gui.agent.on_machine', { id: row.machine })} aria-description={t('gui.agent.on_machine', { id: row.machine })}>
       <Glyph d={MACHINE} />
       {row.machine}
     </span>
@@ -361,7 +361,7 @@ function AgentRow({
     >
       <Tile row={row} />
       <div className="extAgents-who">
-        <div className="extAgents-nm" data-tip={tooltip(health, shown)}>
+        <div className="extAgents-nm" data-tip={tooltip(health, shown)} aria-description={tooltip(health, shown)}>
           <Led health={health} shown={shown} />
           <span className="extAgents-t">{row.name}</span>
           <MachineTag row={row} />
@@ -441,7 +441,7 @@ function AgentCard({ row, s }: { row: ExtAgentRow; s: ExtAgentsState }): JSX.Ele
     >
       <div className="extAgents-ctop">
         <Tile row={row} />
-        <div className="extAgents-nm" data-tip={tooltip(health, shown)}>
+        <div className="extAgents-nm" data-tip={tooltip(health, shown)} aria-description={tooltip(health, shown)}>
           <span className="extAgents-t">{row.name}</span>
           <Led health={health} shown={shown} />
         </div>
