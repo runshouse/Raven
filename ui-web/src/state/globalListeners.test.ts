@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /* The order the page registers its page-level listeners in.
  *
- * Five of them are capture-phase and read an event before the element the
+ * Six of them are capture-phase and read an event before the element the
  * reader touched ever sees it, and inside one phase the first handler
  * registered runs first -- so this sequence decides, for every pair of
  * listeners that answer the same event, which one answers it first. It used to
@@ -128,7 +128,7 @@ afterEach(() => {
 })
 
 describe('the page\'s page-level listeners', () => {
-  it('registers twenty-eight, in one order, nothing twice', () => {
+  it('registers thirty-one, in one order, nothing twice', () => {
     const rows = record()
     expect(rows.map(([target, type, phase]) => [target, type, phase]))
       .toEqual(ORDER.map(([target, type, phase]) => [target, type, phase]))
