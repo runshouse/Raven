@@ -6787,12 +6787,20 @@ button.mtog[disabled] { cursor: not-allowed; opacity: .4; }
    from the bottom edge to the top of what is docked (composer, sheets), and
    features/composer/store.ts publishes the same number on the root because
    this host stands at the body, outside .chat. A module page covers the
-   column and has no bar, and an open veil covers the dock too, so both keep
-   the plain window inset. */
+   column and has no bar, and a full-window layer -- an open veil, the shared
+   detail dialog, an expanded workspace, a fullscreen desk pane, the lightbox,
+   the upgrade shade or onboarding -- covers the dock too, so all keep the
+   plain window inset. */
 .toasts { position: fixed; bottom: calc(var(--lift, 0px) + 16px); left: 50%; transform: translateX(-50%);
   z-index: var(--z-toast); display: grid; gap: 8px; justify-items: center; pointer-events: none; }
 body:has(.app[data-page="on"]) .toasts { bottom: 16px; }
 body:has(.veil[data-open="true"]) .toasts { bottom: 16px; }
+body:has(.detail[data-open="true"]) .toasts { bottom: 16px; }
+body:has(.split[data-full="true"]) .toasts { bottom: 16px; }
+body:has(.desk-grid[data-solo="true"]) .toasts { bottom: 16px; }
+body:has(> .lightbox) .toasts { bottom: 16px; }
+body:has(> .upshade) .toasts { bottom: 16px; }
+body:has(#onb:not([hidden])) .toasts { bottom: 16px; }
 .toast {
   pointer-events: auto; display: flex; align-items: center; gap: 12px;
   background: var(--raised); border: 1px solid var(--line); border-radius: 9px;

@@ -103,10 +103,21 @@ describe('the page root', () => {
     }
   })
 
-  it('keeps toasts on the window inset while a veil is open', () => {
+  it('keeps toasts on the window inset while a full-window surface covers the dock', () => {
     const css = readFileSync('src/styles/page.css', 'utf8') as string
     expect(css).toMatch(/\.toasts\s*\{[^}]*bottom:\s*calc\(var\(--lift, 0px\) \+ 16px\)/)
-    expect(css).toMatch(/body:has\(\.veil\[data-open="true"\]\) \.toasts\s*\{\s*bottom:\s*16px;\s*\}/)
+    for (const layer of [
+      '.app[data-page="on"]',
+      '.veil[data-open="true"]',
+      '.detail[data-open="true"]',
+      '.split[data-full="true"]',
+      '.desk-grid[data-solo="true"]',
+      '> .lightbox',
+      '> .upshade',
+      '#onb:not([hidden])',
+    ]) {
+      expect(css, layer).toContain(`body:has(${layer}) .toasts { bottom: 16px; }`)
+    }
   })
 
   /* Shared ground: the detail-drawer openers append their own host under
