@@ -2367,7 +2367,7 @@ body:has(> #veil[data-open="true"], > #findVeil[data-open="true"], > #setVeil [r
   cursor: pointer; border-radius: inherit;
 }
 .atile .hit:focus-visible { outline: 1px solid var(--focus-warm); outline-offset: -2px; }
-.atile .hit:disabled { cursor: default; }
+.atile .hit:disabled { cursor: default; pointer-events: none; }
 /* The file's mark, or its picture at the mark's height: an image as itself, a
    deck or a pdf by its first page. */
 .atile .pic {
@@ -7365,7 +7365,7 @@ body:has(.chat[data-readonly]) .desk-palette[data-anchored="true"]::before { rig
 .agent-head { width: 100%; height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 7px 0 10px;
   min-width: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
 .agent-head:hover { background: var(--surface); }
-.agent-head:disabled { cursor: default; }
+.agent-head:disabled { cursor: default; pointer-events: none; }
 .agent-head:disabled:hover { background: transparent; }
 .agent-head b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; }
 .agent-fold { width: 8px; height: 14px; margin-right: -4px; display: grid; place-items: center; flex: none;
